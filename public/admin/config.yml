@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: dikolayit/holistic-life-decap-practice
+  repo: dikolayit/holisticlifefinal
   branch: main
   base_url: https://holistic-life-practice-auth.adilbekdildar2.workers.dev
 local_backend: true
