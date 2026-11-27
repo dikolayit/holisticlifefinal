@@ -1,0 +1,19 @@
+---
+import { dateRange, statusLabel, typeLine } from '../lib/events';
+const { events } = Astro.props;
+---
+<div class="home-events">
+  {events.length === 0 && <p>No upcoming events are listed yet.</p>}
+  {events.map(({ id, data: d }) => (
+    <article class:list={['event-card', { 'no-photo': !d.cover }]}>
+      {d.cover && <figure class="land"><img src={d.cover} alt={d.coverAlt || ''} loading="lazy" /></figure>}
+      <div class="event-copy">
+        <p class="eyebrow">{[typeLine(d), statusLabel[d.status]].filter(Boolean).join(' · ')}</p>
+        <h3>{d.title}</h3>
+        {(d.start || d.location) && <p>{[dateRange(d.start, d.end, d.startTime, d.endTime), d.location].filter(Boolean).join(' · ')}</p>}
+        {d.summary && <p>{d.summary}</p>}
+        <a href={`/events/${id}/`} class="text-link">View event details </a>
+      </div>
+    </article>
+  ))}
+</div>

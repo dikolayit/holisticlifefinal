@@ -1,0 +1,37 @@
+---
+import Site from '../../layouts/Site.astro';
+import BookingTerms from '../../components/BookingTerms.astro';
+import d from '../../content/services/face-head-therapy.json';
+import ReviewCarousel from '../../components/ReviewCarousel.astro';
+import { getCollection } from 'astro:content';
+import { paras } from '../../lib/content';
+import { waLink, waWithText } from '../../lib/site';
+const book = (s: { name: string; duration: string }) => waWithText(`Hello Olya, I'd like to book ${s.name} (${s.duration}). Is there availability?`);
+const cats = ['Face & Head Therapy', "Children's session"];
+const reviews = (await getCollection('reviews')).filter(r => r.data.categories?.some(c => cats.includes(c)));
+---
+<Site title="Face & Head Therapy | Holistic Life" description="A slow, hands-on treatment for the face, jaw, neck and scalp in Pontlliw, Swansea.">
+  <section class="hero therapy-hero"><div class="wrap hero-grid">
+    <div class="hero-copy"><p class="eyebrow">Pontlliw, Swansea</p><h1>{d.title}</h1>
+      {paras(d.intro).map(p => <p class="lead">{p}</p>)}
+      <a class="button light" href="#sessions">See sessions and prices </a></div>
+    {d.photo && <figure class="hero-photo studio-photo"><img src={d.photo} alt={d.photoAlt} /></figure>}
+  </div></section>
+  {d.session && <section class="section wrap therapy-story"><div class="therapy-story-copy"><p class="eyebrow">A little room to breathe</p><h2>The session</h2>{paras(d.session).map(p => <p>{p}</p>)}</div><figure><img src="/images/site/e3a9a25846.jpg" alt="The peaceful Holistic Life studio" loading="lazy"></figure></section>}
+  <section class="section wrap" id="sessions"><div class="center intro"><h2>Sessions and prices</h2></div>
+    <div class="session-cards">{d.sessions.map(s => (
+      <article class="session-card"><h3>{s.name}</h3>
+        <div class="session-meta"><span>{s.duration}</span><strong>{s.price}</strong></div>
+        <p>{s.description}</p>
+        {s.options && s.options.length > 0 && <ul>{s.options.map(o => <li>{o}</li>)}</ul>}
+        {s.deposit && <p class="note">Deposit {s.deposit}</p>}
+        <button class="button" type="button" data-dialog="booking" data-service={s.name}>Book </button></article>))}</div>
+    {d.helpText && <p class="center"><a class="text-link" href={waLink}>{d.helpText}</a></p>}
+  </section>
+  {d.treatments && d.treatments.length > 0 && <section class="section wrap ritual-section"><figure class="ritual-photo"><img src="/images/site/aromatherapy-books.jpg" alt="Aromatherapy books, essential oils and candles" loading="lazy"></figure><div class="ritual-copy"><p class="eyebrow">Care, thoughtfully chosen</p><h2>The finishing touches</h2><details class="treatments"><summary>See face treatments</summary>
+    <p>{d.treatmentsIntro}</p><ul>{d.treatments.map(t => <li><strong>{t.name}:</strong> {t.description}</li>)}</ul>
+    {d.treatmentsNote && <p class="note">{d.treatmentsNote}</p>}</details></div></section>}
+  {reviews.length > 0 && <section class="section wrap"><div class="center intro"><h2>Reviews</h2></div><ReviewCarousel reviews={reviews} /><a class="text-link" href="https://maps.app.goo.gl/m2LQCSsibFraSzwG6">Read more reviews on Google</a></section>}
+  {d.practical && <section class="section wrap"><h2>Practical details</h2><p>{d.practical}</p></section>}
+  <BookingTerms />
+</Site>

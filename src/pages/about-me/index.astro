@@ -1,0 +1,38 @@
+---
+import MediaCarousel from '../../components/MediaCarousel.astro';
+import Site from '../../layouts/Site.astro';
+import { paras } from '../../lib/content';
+import about from '../../content/about.json';
+const quals = about.qualifications ?? [];
+const qualificationItems = quals.map(q => ({
+  title: q.title,
+  photo: q.certificate,
+  photoAlt: q.certificateAlt,
+  meta: [q.institution, q.year].filter(Boolean).join(' · '),
+}));
+---
+<Site title="About Me | Holistic Life" description="About Olya, the practitioner behind Holistic Life in Pontlliw, Swansea.">
+<section class="section about-profile"><div class="wrap split">
+<div><p class="eyebrow">About me</p><h1>{about.title}</h1><p class="about-intro">{about.intro}</p>
+{paras(about.text).map(t => <p>{t}</p>)}
+<a class="button" href="/#contact">Get in touch <span aria-hidden="true"></span></a></div>
+<figure class="portrait"><img src={about.photo} alt={about.photoAlt} loading="lazy"></figure>
+</div></section>
+<section class="wrap section about-story" aria-labelledby="story-title">
+<div><h2 id="story-title">{about.storyTitle}</h2>{paras(about.story).map(t => <p>{t}</p>)}</div>
+<div><h2>{about.approachTitle}</h2>{paras(about.approach).map(t => <p>{t}</p>)}</div>
+</section>
+{qualificationItems.length > 0 && <section class="section qualifications-section" aria-labelledby="qualifications-title">
+<div class="wrap">
+  <div class="section-heading"><p class="eyebrow">Experience & learning</p><h2 id="qualifications-title">Qualifications &amp; training</h2></div>
+  <MediaCarousel items={qualificationItems} label="Qualifications and certificates" kind="qualification" />
+</div>
+</section>}
+<section class="contact about-next"><div class="wrap">
+<h2>Explore what I offer</h2>
+<div class="about-links"><a href="/face-head-therapy/">Face &amp; Head Therapy <span aria-hidden="true"></span></a>
+<a href="/mentoring-mindful-practices/">Mentoring &amp; Mindful Practices <span aria-hidden="true"></span></a>
+<a href="/events/">Events <span aria-hidden="true"></span></a>
+<a href="/#contact">Contact <span aria-hidden="true"></span></a></div>
+</div></section>
+</Site>

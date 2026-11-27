@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import EventCards from '../../components/EventCards.astro';
+import { allEvents } from '../../lib/events';
+const events = await allEvents();
+---
+<Site title="Events | Holistic Life" description="Retreats, foraging walks and online breathwork workshops with Holistic Life.">
+  <section class="section wrap" id="events">
+    <div class="center intro"><h1>Events</h1><p>Retreats, foraging walks and online breathwork workshops.</p></div>
+    <EventCards events={events} />
+    <div class="event-interest"><p>Interested in future retreats, walks or workshops?</p>
+    <button class="button outline" type="button" data-dialog="interest">Register interest </button></div>
+  </section>
+</Site>

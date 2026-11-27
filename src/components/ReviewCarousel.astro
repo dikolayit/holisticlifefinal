@@ -1,0 +1,15 @@
+---
+import MediaCarousel from './MediaCarousel.astro';
+const { reviews = [] } = Astro.props;
+const items = reviews
+  .filter(({ data: r }) => r.text?.trim() || r.photo)
+  .map(({ data: r }) => ({
+    text: r.text,
+    photo: r.photo,
+    photoAlt: r.photoAlt,
+    name: r.name,
+    meta: [r.name, r.categories?.join(', '), r.source].filter(Boolean).join(' · '),
+    sourceUrl: r.sourceUrl,
+  }));
+---
+<MediaCarousel items={items} label="Client reviews" kind="review" />

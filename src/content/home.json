@@ -1,0 +1,31 @@
+{
+  "hero": {
+    "eyebrow": "Pontlliw, Swansea",
+    "title": "Holistic Life",
+    "lead": "Face and head therapy, one-to-one mindful practices and retreats in nature.",
+    "photo": "/images/site/83b3a9dc0a.jpg",
+    "photoAlt": "Sunlit treatment room with folded towels and a Holistic Life room spray"
+  },
+  "servicesTitle": "Find what feels right for you",
+  "therapy": {
+    "photo": "/images/site/face-head-closeup.jpg",
+    "photoAlt": "A gentle face and head therapy session with a warm towel",
+    "text": "Take a quiet moment to unwind with hands-on care for the face and head."
+  },
+  "mentoring": {
+    "photo": "/images/site/olya-meditation.jpg",
+    "photoAlt": "Olya meditating beside the water",
+    "text": "One-to-one support through breathwork, meditation and mentoring."
+  },
+  "events": {
+    "photo": "/images/site/da7659c751.jpg",
+    "photoAlt": "The coast at Rhossili Bay, Gower",
+    "text": "Join a retreat, head outdoors for a foraging walk or take part in an online breathwork workshop."
+  },
+  "about": {
+    "photo": "/images/site/2a20cea01f.jpg",
+    "photoAlt": "Olya, the founder of Holistic Life, outdoors",
+    "title": "Hello, I’m Olya",
+    "text": "I’m Olya, the practitioner behind Holistic Life. I offer face and head therapy, breathwork, meditation and one-to-one mentoring in Pontlliw, Swansea and online. I also lead small retreats and guided foraging walks."
+  }
+}

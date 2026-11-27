@@ -1,0 +1,25 @@
+---
+const { items = [], label = 'Gallery', kind = 'review' } = Astro.props;
+---
+{items.length > 0 && (
+<section class:list={['media-carousel', 'media-carousel--' + kind]} data-media-carousel role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="media-window">
+    <div class="media-track" data-media-track tabindex="0" aria-label={label + ' — scroll to explore'}>
+      {items.map((item, index) => (
+        <article class="media-card" role="group" aria-roledescription="slide" aria-label={String(index + 1) + ' of ' + items.length}>
+          {item.photo && <a class="media-card-photo" href={item.photo} target="_blank" rel="noopener" aria-label={kind === 'qualification' ? 'Open certificate: ' + item.title : 'Open review image'}>
+            <img src={item.photo} alt={item.photoAlt || (kind === 'qualification' ? 'Certificate: ' + item.title : 'Review shared by ' + (item.name || 'a Holistic Life client'))} loading="lazy" />
+            <span>View full image</span>
+          </a>}
+          <div class="media-card-copy">
+            {item.title && <h3>{item.title}</h3>}
+            {item.text && <blockquote><p>{item.text}</p></blockquote>}
+            {item.meta && <p class="media-card-meta">{item.meta}</p>}
+            {item.sourceUrl && <a class="text-link" href={item.sourceUrl} target="_blank" rel="noopener">Read original review</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+)}

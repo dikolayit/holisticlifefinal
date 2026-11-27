@@ -1,0 +1,278 @@
+backend:
+  name: github
+  repo: dikolayit/holistic-life-decap-practice
+  branch: main
+  base_url: https://holistic-life-practice-auth.adilbekdildar2.workers.dev
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: events
+    label: Events
+    folder: src/content/events
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{status}}"
+    fields:
+      - { label: Title, name: title, widget: string, hint: "The page address is made from the title." }
+      - { label: Event type, name: eventType, widget: string, required: false, hint: "Free text: Retreat, Workshop, Meditation, Foraging walk..." }
+      - label: Format
+        name: format
+        widget: select
+        required: false
+        options: [{ label: Online, value: online }, { label: In person, value: in-person }]
+      - label: Status
+        name: status
+        widget: select
+        default: booking-open
+        options: [{ label: Booking open, value: booking-open }, { label: Fully booked, value: fully-booked }, { label: Past event, value: past }]
+      - { label: Cover photo, name: cover, widget: image, required: false }
+      - { label: Cover photo description, name: coverAlt, widget: string, required: false }
+      - { label: Start date, name: start, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false }
+      - { label: End date, name: end, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false }
+      - { label: Start time, name: startTime, widget: string, required: false, hint: "e.g. 10:00" }
+      - { label: End time, name: endTime, widget: string, required: false, hint: "e.g. 16:30" }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Short description (for the list), name: summary, widget: text, required: false }
+      - label: Prices
+        name: prices
+        widget: list
+        required: false
+        summary: "{{fields.label}} · {{fields.amount}}"
+        fields:
+          - { label: Name, name: label, widget: string, hint: "e.g. Early booking, Shared room" }
+          - { label: Price, name: amount, widget: string, hint: "e.g. £250" }
+          - { label: Note, name: note, widget: string, required: false }
+      - label: Gallery
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: Photo, name: image, widget: image }
+          - { label: Photo description, name: alt, widget: string, required: false }
+      - { label: Booking link (WhatsApp or payment, https://), name: bookingLink, widget: string, required: false, hint: "Leave empty to use the WhatsApp button." }
+      - label: FAQ
+        name: faq
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
+      - { label: Cancellation policy link, name: policyLink, widget: string, required: false, default: "/cancellation-refund-policy/" }
+      - { label: Full description, name: body, widget: markdown, required: false, hint: "Headings, lists and photos: programme by day, accommodation, what's included." }
+
+  - name: reviews
+    label: Reviews
+    folder: src/content/reviews
+    create: true
+    extension: json
+    format: json
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Review label (admin only), name: title, widget: string, hint: "A unique label to find this review, e.g. Lucy - children session." }
+      - { label: Review text, name: text, widget: text, required: false, hint: "Add text, a review image, or both." }
+      - { label: Name or initials (e.g. Anna B.), name: name, widget: string, required: false }
+      - label: Service
+        name: categories
+        widget: select
+        multiple: true
+        required: false
+        options: ["Face & Head Therapy", "Children's session", "Breathwork", "Meditation", "Mentoring", "Retreat", "Foraging walk"]
+        hint: "Reviews with no service appear only on Home."
+      - { label: Source, name: source, widget: select, required: false, options: ["Google", "Instagram", "Facebook", "Other"] }
+      - { label: Link to the original, name: sourceUrl, widget: string, required: false }
+      - { label: Review photo or screenshot, name: photo, widget: image, required: false }
+      - { label: Image description, name: photoAlt, widget: string, required: false }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home
+        file: src/content/home.json
+        fields:
+          - label: First screen
+            name: hero
+            widget: object
+            fields:
+              - { label: Small line above the title, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Short line about services, name: lead, widget: text }
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photoAlt, widget: string }
+          - { label: Services heading, name: servicesTitle, widget: string }
+          - label: Card - Face & Head Therapy
+            name: therapy
+            widget: object
+            fields:
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photoAlt, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Card - Mentoring & Mindful Practices
+            name: mentoring
+            widget: object
+            fields:
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photoAlt, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Card - Events
+            name: events
+            widget: object
+            fields:
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photoAlt, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: About Olya block
+            name: about
+            widget: object
+            fields:
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photoAlt, widget: string }
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+      - name: about
+        label: About Me
+        file: src/content/about.json
+        fields:
+          - { label: Page heading, name: title, widget: string }
+          - { label: Short line under the heading, name: intro, widget: text }
+          - { label: Main text (blank line = new paragraph), name: text, widget: text }
+          - { label: Portrait, name: photo, widget: image }
+          - { label: Portrait description, name: photoAlt, widget: string }
+          - { label: Story heading, name: storyTitle, widget: string }
+          - { label: Story, name: story, widget: text }
+          - { label: Approach heading, name: approachTitle, widget: string }
+          - { label: Approach, name: approach, widget: text }
+          - label: Qualifications & training
+            name: qualifications
+            widget: list
+            required: false
+            summary: "{{fields.title}} · {{fields.year}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: School or institution, name: institution, widget: string, required: false }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Certificate photo, name: certificate, widget: image, required: false, hint: "Shown in the qualifications carousel. Opens at full size when clicked." }
+              - { label: Certificate image description, name: certificateAlt, widget: string, required: false }
+
+  - name: services
+    label: Service pages
+    files:
+      - name: face-head-therapy
+        label: Face & Head Therapy
+        file: src/content/services/face-head-therapy.json
+        fields:
+          - { label: Page title, name: title, widget: string }
+          - { label: Introduction (blank line = new paragraph), name: intro, widget: text }
+          - { label: Top photo, name: photo, widget: image, required: false }
+          - { label: Top photo description, name: photoAlt, widget: string, required: false }
+          - { label: The session, name: session, widget: text, required: false }
+          - label: Sessions and prices
+            name: sessions
+            widget: list
+            summary: "{{fields.name}} · {{fields.duration}} · {{fields.price}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Duration, name: duration, widget: string, hint: "e.g. 60 min" }
+              - { label: Price, name: price, widget: string, hint: "e.g. £85" }
+              - { label: Deposit, name: deposit, widget: string, required: false }
+              - { label: Description, name: description, widget: text }
+              - label: Options (bullet list)
+                name: options
+                widget: list
+                required: false
+                field: { label: Option, name: option, widget: string }
+          - { label: Help text under the cards, name: helpText, widget: string, required: false }
+          - { label: Face treatments intro, name: treatmentsIntro, widget: text, required: false }
+          - label: Face treatments
+            name: treatments
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+          - { label: Face treatments note, name: treatmentsNote, widget: string, required: false }
+          - { label: Practical details, name: practical, widget: text, required: false }
+      - name: mentoring
+        label: Mentoring & Mindful Practices
+        file: src/content/services/mentoring.json
+        fields:
+          - { label: Page title, name: title, widget: string }
+          - { label: Introduction (blank line = new paragraph), name: intro, widget: text }
+          - { label: Top photo, name: photo, widget: image, required: false }
+          - { label: Top photo description, name: photoAlt, widget: string, required: false }
+          - { label: The session, name: session, widget: text, required: false }
+          - label: Breathwork, Meditation, Mentoring
+            name: directions
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+          - { label: Session name, name: sessionName, widget: string }
+          - label: Durations and prices
+            name: prices
+            widget: list
+            summary: "{{fields.duration}} · {{fields.price}}"
+            fields:
+              - { label: Duration, name: duration, widget: string }
+              - { label: Price, name: price, widget: string }
+          - { label: Deposit, name: deposit, widget: string, required: false }
+          - { label: Note under the price, name: priceNote, widget: string, required: false }
+          - { label: Help text, name: helpText, widget: string, required: false }
+          - { label: Link text to Events, name: eventsNote, widget: string, required: false }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Contact settings
+        file: src/content/settings/site.json
+        fields:
+          - { label: WhatsApp number (with country code), name: whatsapp, widget: string }
+          - { label: Google reviews link, name: googleReviews, widget: string }
+          - { label: Booking window note (usual hours), name: hoursNote, widget: text }
+
+      - name: availability
+        label: Booking availability
+        file: src/content/settings/availability.json
+        fields:
+          - label: Usual weekly hours
+            name: weekly
+            widget: list
+            summary: "{{fields.day}}"
+            fields:
+              - { label: Day, name: day, widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+              - label: Times (UK time, HH:MM)
+                name: times
+                widget: list
+                field: { label: Time, name: time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use HH:MM, e.g. 11:00'] }
+          - label: Fully closed dates
+            name: closedDates
+            widget: list
+            required: false
+            field: { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false, picker_utc: true }
+          - label: Unavailable times on specific dates
+            name: blockedSlots
+            widget: list
+            required: false
+            fields:
+              - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false, picker_utc: true }
+              - { label: Time, name: time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use HH:MM'] }
+          - label: Extra available dates (also weekends)
+            name: extraDates
+            widget: list
+            required: false
+            fields:
+              - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false, picker_utc: true }
+              - label: Times
+                name: times
+                widget: list
+                field: { label: Time, name: time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use HH:MM'] }

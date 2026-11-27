@@ -1,0 +1,33 @@
+---
+import Site from '../../layouts/Site.astro';
+import BookingTerms from '../../components/BookingTerms.astro';
+import d from '../../content/services/mentoring.json';
+import ReviewCarousel from '../../components/ReviewCarousel.astro';
+import { getCollection } from 'astro:content';
+import { paras } from '../../lib/content';
+import { waLink, waWithText } from '../../lib/site';
+const book = waWithText(`Hello Olya, I'd like to book a ${d.sessionName}. Is there availability?`);
+const cats = ['Breathwork', 'Meditation', 'Mentoring', 'Retreat'];
+const reviews = (await getCollection('reviews')).filter(r => r.data.categories?.some(c => cats.includes(c)));
+---
+<Site title="Mentoring & Mindful Practices | Holistic Life" description="One-to-one breathwork, meditation and mentoring sessions in Pontlliw or online.">
+  <section class="hero mindful-hero"><div class="wrap hero-grid">
+    <div class="hero-copy"><p class="eyebrow">Pontlliw, Swansea or online</p><h1>{d.title}</h1>
+      {paras(d.intro).map(p => <p class="lead">{p}</p>)}
+      <a class="button light" href="#session-price">Session and price </a></div>
+    {d.photo && <figure class="hero-photo studio-photo"><img src={d.photo} alt={d.photoAlt} /></figure>}
+  </div></section>
+  {d.session && <section class="section wrap"><div class="center intro"><h2>The session</h2>{paras(d.session).map(p => <p>{p}</p>)}</div></section>}
+  <section class="section wrap"><div class="cards">{d.directions.map(x => <article class="card mindful-direction" id={x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><h3>{x.name}</h3><p>{x.description}</p></article>)}</div></section>
+  <section class="section wrap" id="session-price"><div class="center intro"><h2>Session and price</h2></div>
+    <article class="card"><h3>{d.sessionName}</h3>
+      <ul class="prices">{d.prices.map(p => <li><span>{p.duration}</span><strong>{p.price}</strong></li>)}</ul>
+      {d.priceNote && <p>{d.priceNote}</p>}
+      {d.deposit && <p class="note">Deposit {d.deposit}</p>}
+      <button class="button" type="button" data-dialog="booking" data-service={d.sessionName}>Book a session </button></article>
+    {d.helpText && <p class="center"><a class="text-link" href={waLink}>{d.helpText}</a></p>}
+    {d.eventsNote && <p class="center"><a class="text-link" href="/events/">{d.eventsNote}</a></p>}
+  </section>
+  {reviews.length > 0 && <section class="section wrap"><div class="center intro"><h2>Reviews</h2></div><ReviewCarousel reviews={reviews} /><a class="text-link" href="https://maps.app.goo.gl/m2LQCSsibFraSzwG6">Read more reviews on Google</a></section>}
+  <BookingTerms />
+</Site>

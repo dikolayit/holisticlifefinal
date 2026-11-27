@@ -1,0 +1,43 @@
+---
+import face from '../content/services/face-head-therapy.json';
+import mentoring from '../content/services/mentoring.json';
+import availability from '../content/settings/availability.json';
+import { waNumber, hoursNote } from '../lib/site';
+---
+<dialog id="booking" aria-labelledby="booking-title"><button class="close-dialog" type="button" data-close aria-label="Close">×</button>
+<h2 id="booking-title">Request a session</h2><p class="note">{hoursNote}</p>
+<form id="booking-form" data-wa={waNumber} data-availability={JSON.stringify(availability)}>
+<label>Service<select name="service" required><option value="">Select a service</option>
+{face.sessions.map(x => <option value={x.name} data-duration={x.duration}>{x.name} · {x.duration}</option>)}
+<option value={mentoring.sessionName} data-mindful>{mentoring.sessionName}</option><option value="Not sure yet — I have a question" data-question>Not sure yet — I have a question</option></select></label>
+<div id="mindful-fields" hidden>
+<div class="fields"><label>Duration<select name="duration">{mentoring.prices.map(x => <option>{x.duration}</option>)}</select></label>
+<label>Format<select name="format"><option>In person</option><option>Online</option></select></label></div>
+<fieldset class="checks"><legend>What are you interested in?</legend>
+{mentoring.directions.map(x => <label><input type="checkbox" name="interest" value={x.name}> {x.name}</label>)}
+<label><input type="checkbox" name="interest" value="Not sure yet"> Not sure yet</label></fieldset></div>
+<div id="booking-calendar">
+<label>Preferred date<input type="date" name="date" required aria-describedby="availability-note"></label>
+<fieldset class="booking-times"><legend>Preferred time · UK time</legend><div data-time-slots></div></fieldset>
+<p class="note" id="availability-note" data-availability-note>Select a date to see available times.</p>
+</div>
+<label>Message <span class="note">(optional)</span><textarea name="message" rows="3" placeholder="Tell us what you would like to ask…"></textarea></label>
+<p class="note">Sending a request does not confirm your appointment. We will contact you to confirm availability and arrange the deposit.</p>
+<label class="terms"><input type="checkbox" name="terms" required> <span>I’ve read the <a href="/cancellation-refund-policy/" target="_blank" rel="noopener">booking and cancellation terms</a></span></label>
+<p class="note">See our <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>. Please keep medical information out of this message.</p>
+<button class="button" type="submit">Open WhatsApp </button>
+<p class="form-result" role="status" hidden></p></form></dialog>
+<dialog id="email" aria-labelledby="email-title"><button class="close-dialog" type="button" data-close aria-label="Close">×</button>
+<h2 id="email-title">Send an enquiry</h2>
+<form data-preview-form="email"><div class="fields"><label>Name<input name="name" required autocomplete="off"></label>
+<label>Email<input name="email" type="email" required autocomplete="off"></label></div>
+<div class="fields"><label>Phone <span class="note">(optional)</span><input name="phone" type="tel" autocomplete="off"></label>
+<label>Service<select name="service" required><option value="">Select a service</option><option>Face &amp; Head Therapy</option><option>Breathwork</option><option>Meditation</option><option>Mentoring</option></select></label></div>
+<label>Preferred days or times<input name="preference" placeholder="e.g. weekdays after 2 pm"></label>
+<label>Message<textarea name="message" rows="3" required></textarea></label>
+<p class="note">Please keep medical information out of this form.</p><p class="note privacy-copy">Please use sample details in this preview. <a href="/privacy-policy/">Privacy Policy</a></p>
+<button class="button" type="submit">Preview email enquiry</button><p class="form-result" role="status" hidden></p>
+</form></dialog><dialog id="interest" aria-labelledby="interest-title"><button class="close-dialog" type="button" data-close aria-label="Close">×</button>
+<h2 id="interest-title">Register interest</h2><p>Get updates about future retreats, foraging walks and workshops.</p>
+<form data-preview-form="interest"><label>Name<input name="name" required autocomplete="off"></label><label>Email<input name="email" type="email" required autocomplete="off"></label><label>Phone <span class="note">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="3"></textarea></label>
+<p class="note privacy-copy">Please use sample details in this preview. <a href="/privacy-policy/">Privacy Policy</a></p><button class="button" type="submit">Preview registration</button><p class="form-result" role="status" hidden></p></form></dialog>

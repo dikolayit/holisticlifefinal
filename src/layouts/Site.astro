@@ -1,0 +1,28 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Dialogs from '../components/Dialogs.astro';
+const { title, description = 'Holistic Life, Pontlliw, Swansea.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Тестовый проект: убрать noindex только при финальном запуске -->
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="stylesheet" href="/holistic.css" />
+  </head>
+  <body>
+    <SiteHeader />
+    <main><slot /></main>
+    <SiteFooter />
+    <Dialogs />
+    <script is:inline src="/availability.js" defer></script>
+    <script is:inline src="/holistic.js" defer></script>
+  </body>
+</html>

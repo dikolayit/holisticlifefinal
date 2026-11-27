@@ -1,0 +1,55 @@
+{
+  "title": "Face & Head Therapy",
+  "intro": "A slow, hands-on treatment for the face, jaw, neck and scalp, focused on calming the nervous system.\n\nIt's for people who feel mentally tired, overstimulated or hold daily stress in their body: a tight jaw, tense neck and shoulders, a mind that's hard to switch off.",
+  "photo": "/images/site/face-head-closeup.jpg",
+  "photoAlt": "A gentle face and head therapy session with a warm towel",
+  "session": "Gentle, attentive touch at an unhurried pace, adapted to how your body responds. Sessions help relieve everyday stress, support deep relaxation and can aid sleep.",
+  "sessions": [
+    {
+      "name": "Face & Head Therapy",
+      "duration": "60 min",
+      "price": "£85",
+      "deposit": "£25",
+      "description": "A slow session with essential oils to calm the nervous system and release tension.",
+      "options": []
+    },
+    {
+      "name": "Extended Face & Head Therapy",
+      "duration": "90 min",
+      "price": "£125",
+      "deposit": "£25",
+      "description": "Choose one of three options:",
+      "options": [
+        "a full 90-minute face and head session",
+        "around 60 minutes of face and head work, finished with a face treatment",
+        "60 minutes of face and head work, followed by 30 minutes of breathwork"
+      ]
+    },
+    {
+      "name": "Children's Face & Head Therapy — ages 7–15",
+      "duration": "45 min",
+      "price": "£65",
+      "deposit": "£25",
+      "description": "A gentle session adapted to the child's age, to help them unwind from school pressure, screens and busy days. A parent or guardian stays in the room throughout.",
+      "options": []
+    }
+  ],
+  "helpText": "Not sure which session to choose? Message us on WhatsApp.",
+  "treatmentsIntro": "Each face treatment mask is made fresh, and while it sets, you rest under warm eye pillows.",
+  "treatments": [
+    {
+      "name": "Kumkumadi Ritual",
+      "description": "a warm Ayurvedic oil with saffron, worked into the skin under warm compresses. For dry or tired skin."
+    },
+    {
+      "name": "Rice & Honey Ritual",
+      "description": "a mask of rice flour, warm milk and honey. Leaves the skin soft and smooth."
+    },
+    {
+      "name": "Ubtan Ritual",
+      "description": "a traditional Indian paste of chickpea flour and herbs. Gently exfoliates and refreshes."
+    }
+  ],
+  "treatmentsNote": "Treatments change from time to time. Contact us for the current options.",
+  "practical": "Private home studio in Pontlliw (SA4), with free parking. By appointment only. At your first visit, you'll fill in a short consultation form."
+}

@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { dateRange, statusLabel, typeLine } from '../../lib/events';
+import { waWithText } from '../../lib/site';
+export async function getStaticPaths() {
+  const list = await getCollection('events');
+  return list.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const when = dateRange(d.start, d.end, d.startTime, d.endTime);
+const open = d.status === 'booking-open';
+const link = d.bookingLink && /^https:\/\//.test(d.bookingLink) ? d.bookingLink : waWithText(`Hello Olya, I'd like to find out more about ${d.title}.`);
+const gallery = d.gallery ?? [];
+---
+<Site title={`${d.title} | Holistic Life`} description={d.summary || `${d.title} with Holistic Life.`}>
+  <section class="hero event-hero">
+    <div class:list={['wrap', 'hero-grid', { 'no-photo': !d.cover }]}>
+      <div class="hero-copy">
+        <a href="/events/"> Back to Events</a>
+        {(typeLine(d) || d.location) && <p class="eyebrow" style="margin-top:25px">{[typeLine(d), d.location].filter(Boolean).join(' · ')}</p>}
+        <h1>{d.title}</h1>
+        {d.summary && <p class="lead">{d.summary}</p>}
+        <a class="button light" href="#event-details">Explore the event </a>
+      </div>
+      {d.cover && <figure class="hero-photo bay-photo"><img src={d.cover} alt={d.coverAlt || ''} /></figure>}
+    </div>
+  </section>
+  <section class="section wrap event-detail" id="event-details">
+    <div>
+      <div class="event-description"><Content /></div>
+      {d.faq && d.faq.length > 0 && <div class="faq"><h3>Questions</h3>
+        {d.faq.map(f => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>}
+      {gallery.length > 0 && <section class="retreat-gallery"><h3>Gallery</h3>
+        <div class="gallery-grid">{gallery.map(p => <figure><img src={p.image} alt={p.alt || ''} loading="lazy" /></figure>)}</div></section>}
+    </div>
+    <aside class="details">
+      <p class="eyebrow">At a glance</p>
+      <span class="status">{statusLabel[d.status]}</span>
+      <dl>
+        {when && <><dt>Dates</dt><dd>{when}</dd></>}
+        {d.location && <><dt>Location</dt><dd>{d.location}</dd></>}
+      </dl>
+      {d.prices && d.prices.length > 0 && <><p class="eyebrow">Price</p><ul class="prices">
+        {d.prices.map(p => <li><span>{p.label}{p.note && <small> · {p.note}</small>}</span><strong>{p.amount}</strong></li>)}</ul></>}
+      {open && <a class="button" href={link}>Book this event </a>}
+      {d.policyLink && <p class="note"><a href={d.policyLink}>Cancellation &amp; Refund Policy</a></p>}
+    </aside>
+  </section>
+</Site>

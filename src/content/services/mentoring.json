@@ -1,0 +1,36 @@
+{
+  "title": "Mentoring & Mindful Practices",
+  "intro": "One-to-one sessions combining breathwork, meditation and mentoring, in person in Pontlliw or online.\n\nFor people who want practical ways to handle stress, think more clearly, or work through a decision or a period of change. Also for those who want to learn breathwork and meditation to practise on their own. No experience needed.",
+  "photo": "/images/site/olya-meditation.jpg",
+  "photoAlt": "Olya meditating beside the water",
+  "session": "Each session is shaped around what you bring. It may be a breathing practice, learning a meditation technique, a focused conversation about something you're working through, or a mix of all three. You leave with something you can use at home.",
+  "directions": [
+    {
+      "name": "Breathwork",
+      "description": "Simple techniques to slow down, steady your attention and come back to in daily life."
+    },
+    {
+      "name": "Meditation",
+      "description": "Learning step by step, from short structured practices to longer sittings, with guidance on making it a habit."
+    },
+    {
+      "name": "Mentoring",
+      "description": "A focused conversation about a decision, a change or a pattern you want to understand, and what the next step could be."
+    }
+  ],
+  "sessionName": "Mindful Practices session",
+  "prices": [
+    {
+      "duration": "60 min",
+      "price": "£70"
+    },
+    {
+      "duration": "90 min",
+      "price": "£100"
+    }
+  ],
+  "deposit": "£25",
+  "priceNote": "Longer sessions by arrangement. In person or online.",
+  "helpText": "Not sure what you need? Message us on WhatsApp.",
+  "eventsNote": "Group workshops are listed under Events."
+}
